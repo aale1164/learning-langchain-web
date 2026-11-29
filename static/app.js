@@ -20,7 +20,6 @@ let sessionId = "";
 let authorized = !apiBase;
 
 if (apiBase) {
-  sessionId = Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2, "0")).join("");
   $("access").hidden = false;
   $("workbench").hidden = true;
   $("history-toggle").hidden = true;
@@ -224,14 +223,20 @@ if (!apiBase) {
     event.preventDefault();
     const input = $("access-code");
     const code = input.value.trim();
-    if (!/^[A-Za-z0-9_-]{32,128}$/.test(code)) {
-      $("access-notice").textContent = "تأكد من رمز التجربة.";
+    if (!/^[0-9]{4}$/.test(code)) {
+      $("access-notice").textContent = "أدخل رمز العرض من ٤ أرقام.";
       return;
     }
     $("access-submit").disabled = true;
-    accessCode = code;
     $("access-notice").textContent = "جاري الاتصال بالخادم…";
     try {
+      const session = await api("/api/demo-session", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({pin: code})
+      });
+      sessionId = session.session;
+      accessCode = session.token;
       await setStatus();
       authorized = true;
       input.value = "";

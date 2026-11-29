@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f3f7ff">
 <title>Learning LangChain</title>
 <link rel="stylesheet" href="./static/style.css">
-<script defer src="./static/app.js"></script>
+<script defer src="./static/app.js?v=20261129-pin"></script>
 </head>
 <body>
 <a class="skip" href="#workbench">تخط إلى مساحة العمل</a>
@@ -22,13 +22,13 @@
 </header>
 <main class="frame">
   <section id="access" class="panel history" hidden aria-labelledby="access-head">
-    <div class="section-head"><div><span class="kicker">الدخول</span><h2 id="access-head">رمز مساحة التعلم</h2></div></div>
+    <div class="section-head"><div><span class="kicker">الدخول</span><h2 id="access-head">رمز العرض</h2></div></div>
     <form id="access-form">
       <label for="access-code">رمز الوصول</label>
-      <input type="password" id="access-code" dir="ltr" maxlength="128" required>
+      <input type="password" id="access-code" dir="ltr" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
       <button class="soft" id="access-submit" type="submit">دخول</button>
     </form>
-    <p id="access-notice" role="status">استخدم رمز التجربة، مو مفتاح OpenAI.</p>
+    <p id="access-notice" role="status">أدخل رمز العرض المكوّن من ٤ أرقام.</p>
   </section>
   <section id="history" class="panel history" hidden aria-labelledby="history-title">
     <div class="section-head"><div><span class="kicker">السجل</span><h2 id="history-title">آخر خمس عمليات</h2></div><button type="button" id="clear-history" class="soft">مسح السجل والذاكرة</button></div>
