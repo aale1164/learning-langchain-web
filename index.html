@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="learning-deployment" content="pending">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f7ff">
+<title>Learning LangChain</title>
+<link rel="stylesheet" href="./static/style.css">
+<script defer src="./static/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#workbench">تخط إلى مساحة العمل</a>
+<header class="top">
+  <div class="frame bar">
+    <div class="brand"><span aria-hidden="true" class="mark">⌘</span><div><strong dir="ltr">Learning LangChain</strong><small>مساحة تعلم تفاعلية</small></div></div>
+    <button id="history-toggle" type="button" disabled aria-expanded="false" aria-controls="history">◷ <span>سجل التعلم</span></button>
+  </div>
+</header>
+<main class="frame">
+  <section id="access" class="panel history" hidden aria-labelledby="access-head">
+    <div class="section-head"><div><span class="kicker">الدخول</span><h2 id="access-head">رمز مساحة التعلم</h2></div></div>
+    <form id="access-form">
+      <label for="access-code">رمز الوصول</label>
+      <input type="password" id="access-code" dir="ltr" maxlength="128" required>
+      <button class="soft" id="access-submit" type="submit">دخول</button>
+    </form>
+    <p id="access-notice" role="status">استخدم رمز التجربة، مو مفتاح OpenAI.</p>
+  </section>
+  <section id="history" class="panel history" hidden aria-labelledby="history-title">
+    <div class="section-head"><div><span class="kicker">السجل</span><h2 id="history-title">آخر خمس عمليات</h2></div><button type="button" id="clear-history" class="soft">مسح السجل والذاكرة</button></div>
+    <ul id="history-items" aria-live="polite"></ul><p class="hint">السجل والذاكرة مرتبطان بهذا المتصفح. لا تلصق بيانات شخصية أو مفاتيح.</p>
+  </section>
+  <section id="workbench" aria-label="مساحة العمل">
+    <div class="modes" role="group" aria-label="اختر الأداة">
+      <button type="button" data-mode="explain" aria-pressed="true"><span class="glyph" aria-hidden="true">✦</span><strong>شرح</strong><small>افهم الفكرة بمثال</small></button>
+      <button type="button" data-mode="summary" aria-pressed="false"><span class="glyph" aria-hidden="true">≡</span><strong>تلخيص</strong><small>استخرج أهم النقاط</small></button>
+      <button type="button" data-mode="quiz" aria-pressed="false"><span class="glyph" aria-hidden="true">✓</span><strong>اختبار</strong><small>اختبر فهمك بسؤال</small></button>
+      <button type="button" data-mode="chat" aria-pressed="false"><span class="glyph" aria-hidden="true">◌</span><strong>محادثة</strong><small>تابع من نفس السياق</small></button>
+    </div>
+    <p class="connection" id="connection" role="status">الخدمة قيد الربط بالسيرفر.</p>
+    <div class="grid">
+      <section class="panel compose" aria-labelledby="compose-head">
+        <div class="section-head"><div><span class="kicker">٠١ / المدخل</span><h2 id="compose-head">خلنا نشرحها</h2></div></div>
+        <form id="form"><label for="prompt" id="prompt-label">الموضوع</label>
+        <textarea id="prompt" dir="auto" maxlength="6000" rows="5" required></textarea>
+        <div class="examples"><small>جرّب مثال:</small><button type="button" id="example" class="soft"></button></div>
+        <div class="controls"><button id="send" type="submit" disabled>شغّل الشرح <span aria-hidden="true">←</span></button><button id="clear" class="soft" type="button">مسح النص</button><output id="count" for="prompt" dir="ltr">0 / 6000</output></div>
+        </form>
+        <p class="hint">يعالج النموذج نصك عند التشغيل. تجنب أي معلومات خاصة.</p>
+      </section>
+      <section class="panel result" aria-labelledby="result-head">
+        <div class="section-head"><div><span class="kicker">٠٢ / المخرج</span><h2 id="result-head">النتيجة</h2></div><button type="button" id="copy" class="soft" hidden>نسخ</button></div>
+        <p id="notice" role="status"></p>
+        <div id="output" aria-busy="false"><div class="empty"><div aria-hidden="true">✧</div><strong>مساحة جاهزة لأفكارك</strong><p>لما تشغّل الأداة، بتشوف النتيجة هنا.</p></div></div>
+      </section>
+    </div>
+  </section>
+</main>
+<footer class="frame footer"><span>Learning LangChain</span><span dir="ltr">LangChain · OpenAI · SQLite</span></footer>
+</body>
+</html>
