@@ -17,8 +17,7 @@ let copyValue = "";
 const apiBase = document.querySelector('meta[name="learning-api-origin"]')?.content || "";
 let accessCode = "";
 let sessionId = "";
-const pending = document.querySelector('meta[name="learning-deployment"]')?.content === "pending";
-let authorized = !apiBase && !pending;
+let authorized = !apiBase;
 
 if (apiBase) {
   sessionId = Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2, "0")).join("");
@@ -215,9 +214,7 @@ async function setStatus() {
   $("connection").hidden = configured;
   $("connection").textContent = configured ? "" : "بانتظار إعداد الاتصال بالنموذج.";
 }
-if (pending) {
-  // The backend is not deployed yet; make no network requests.
-} else if (!apiBase) {
+if (!apiBase) {
   setStatus().catch(() => {
     $("connection").hidden = false;
     $("connection").textContent = "تعذر التحقق من الاتصال بالنموذج.";

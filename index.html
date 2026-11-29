@@ -2,9 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="learning-deployment" content="pending">
+<meta name="learning-api-origin" content="https://f3f3ai.com/learning-api">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://f3f3ai.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f7ff">
 <title>Learning LangChain</title>
@@ -16,7 +17,7 @@
 <header class="top">
   <div class="frame bar">
     <div class="brand"><span aria-hidden="true" class="mark">⌘</span><div><strong dir="ltr">Learning LangChain</strong><small>مساحة تعلم تفاعلية</small></div></div>
-    <button id="history-toggle" type="button" disabled aria-expanded="false" aria-controls="history">◷ <span>سجل التعلم</span></button>
+    <button id="history-toggle" type="button" aria-expanded="false" aria-controls="history">◷ <span>سجل التعلم</span></button>
   </div>
 </header>
 <main class="frame">
@@ -40,14 +41,14 @@
       <button type="button" data-mode="quiz" aria-pressed="false"><span class="glyph" aria-hidden="true">✓</span><strong>اختبار</strong><small>اختبر فهمك بسؤال</small></button>
       <button type="button" data-mode="chat" aria-pressed="false"><span class="glyph" aria-hidden="true">◌</span><strong>محادثة</strong><small>تابع من نفس السياق</small></button>
     </div>
-    <p class="connection" id="connection" role="status">الخدمة قيد الربط بالسيرفر.</p>
+    <p class="connection" id="connection" role="status" hidden></p>
     <div class="grid">
       <section class="panel compose" aria-labelledby="compose-head">
         <div class="section-head"><div><span class="kicker">٠١ / المدخل</span><h2 id="compose-head">خلنا نشرحها</h2></div></div>
         <form id="form"><label for="prompt" id="prompt-label">الموضوع</label>
         <textarea id="prompt" dir="auto" maxlength="6000" rows="5" required></textarea>
         <div class="examples"><small>جرّب مثال:</small><button type="button" id="example" class="soft"></button></div>
-        <div class="controls"><button id="send" type="submit" disabled>شغّل الشرح <span aria-hidden="true">←</span></button><button id="clear" class="soft" type="button">مسح النص</button><output id="count" for="prompt" dir="ltr">0 / 6000</output></div>
+        <div class="controls"><button id="send" type="submit">شغّل الشرح <span aria-hidden="true">←</span></button><button id="clear" class="soft" type="button">مسح النص</button><output id="count" for="prompt" dir="ltr">0 / 6000</output></div>
         </form>
         <p class="hint">يعالج النموذج نصك عند التشغيل. تجنب أي معلومات خاصة.</p>
       </section>
